@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users</title>
+  <link rel="stylesheet" href="../A-CSS/navigation.css">
+  <link rel="stylesheet" href="../A-CSS/admin.css">
+</head>
+<body data-page="users">
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="logo">
+          <h2 class="logo-title">School Equipment<br>Borrowing System<small>Admin Panel</small></h2>
+        </div>
+        <nav class="menu">
+          <a href="admin.html" class="menu-link">Dashboard</a>
+          <a href="equipment-admin.html" class="menu-link">Equipment Management</a>
+          <a href="requests-admin.html" class="menu-link">Borrowing Requests</a>
+          <a href="users-admin.html" class="menu-link">Users</a>
+          <a href="settings-admin.html" class="menu-link">Settings</a>
+          <a href="#" class="menu-link" id="logoutBtn">Logout</a>
+        </nav>
+        <p class="slogan">Borrow. Use. Return.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="toggle-btn" id="toggleBtn" title="Open / close menu">&#9776;</button>
+        <div class="user-box">
+          <span class="avatar" id="userInitial">A</span>
+          <span id="userName">Admin</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="welcome">
+          <div>
+            <h1>Users</h1>
+            <p>Registered accounts and their requests.</p>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-head"><h3>All Users</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>School ID</th><th>Email</th><th>Role</th><th>Total Requests</th><th>Pending</th><th>Borrowed</th><th>Status</th></tr></thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../Js/navigation.js"></script>
+  <script src="../Js/admin-db.js"></script>
+</body>
+</html>

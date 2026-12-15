@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment Management</title>
+  <link rel="stylesheet" href="../A-CSS/navigation.css">
+  <link rel="stylesheet" href="../A-CSS/equipment-admin.css">
+</head>
+<body data-page="equipment">
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="logo">
+          <h2 class="logo-title">School Equipment<br>Borrowing System<small>Admin Panel</small></h2>
+        </div>
+        <nav class="menu">
+          <a href="admin.html" class="menu-link">Dashboard</a>
+          <a href="equipment-admin.html" class="menu-link">Equipment Management</a>
+          <a href="requests-admin.html" class="menu-link">Borrowing Requests</a>
+          <a href="users-admin.html" class="menu-link">Users</a>
+          <a href="notifications-admin.html" class="menu-link">Notifications</a>
+          <a href="settings-admin.html" class="menu-link">Settings</a>
+          <a href="#" class="menu-link" id="logoutBtn">Logout</a>
+        </nav>
+        <p class="slogan">Borrow. Use. Return.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="toggle-btn" id="toggleBtn" title="Open / close menu">&#9776;</button>
+        <div class="user-box">
+          <span class="avatar" id="userInitial">A</span>
+          <span id="userName">Admin</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="welcome">
+          <div>
+            <h1>Equipment Management</h1>
+            <p>Add, update, or remove equipment.</p>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-head"><h3>Add Equipment</h3></div>
+          <form id="addForm" class="add-form">
+            <input type="text" id="eqName" placeholder="Name" maxlength="100" required>
+            <input type="text" id="eqDesc" placeholder="Description" maxlength="255">
+            <input type="number" id="eqQty" placeholder="Quantity" min="1" required>
+            <button type="submit" class="btn btn-primary">Add</button>
+          </form>
+        </div>
+        <div class="box">
+          <div class="box-head"><h3>All Equipment</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Description</th><th>Total</th><th>Available</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="equipmentBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../Js/navigation.js"></script>
+  <script src="../Js/admin-db.js"></script>
+</body>
+</html>

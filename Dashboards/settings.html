@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <link rel="stylesheet" href="dashboard.css/navigation.css">
+  <link rel="stylesheet" href="dashboard.css/settings.css">
+</head>
+<body>
+
+  <div class="app">
+
+    
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+
+        <div class="logo">
+          <h2 class="logo-title">School Equipment<br>Borrowing System</h2>
+        </div>
+
+        <nav class="menu">
+        <a href="user.html" class="menu-link">Dashboard</a>
+        <a href="equipment.html" class="menu-link">Browse Equipment</a>
+        <a href="requests.html" class="menu-link">My Requests</a>
+        <a href="profile.html" class="menu-link">Profile</a>
+        <a href="settings.html" class="menu-link">Settings</a>
+        <a href="#" class="menu-link" id="logoutBtn">Logout</a>
+        </nav>
+
+        <p class="slogan">Borrow. Use. Return.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+
+    
+      <header class="topbar">
+        <button class="toggle-btn" id="toggleBtn" title="Open / close menu">&#9776;</button>
+        <div class="user-box">
+          <span class="avatar" id="userInitial">U</span>
+          <span id="userName">User</span>
+        </div>
+      </header>
+
+    
+      <main class="content">
+        <div class="settings-page">
+
+          <div>
+            <h1>Settings</h1>
+            <p class="settings-subtitle">Your account and the borrowing rules.</p>
+          </div>
+
+       
+          <p class="settings-message" id="settingsMessage"></p>
+
+          >
+          <div class="settings-card">
+            <h3>Account</h3>
+            <div class="settings-form">
+              <div class="form-group">
+                <label for="setName">Full name</label>
+                <input type="text" id="setName" readonly>
+              </div>
+              <div class="form-group">
+                <label for="setEmail">Institutional email</label>
+                <input type="email" id="setEmail" readonly>
+              </div>
+              <p class="hint full">Your account details can only be changed by the admin.</p>
+            </div>
+          </div>
+
+        
+          <div class="settings-card">
+            <h3>Borrowing Rules</h3>
+            <p class="hint">These rules are set by the admin. You cannot change them.</p>
+            <div id="rulesList"></div>
+          </div>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="dashboard.js/navigation.js"></script>
+  <script src="dashboard.js/settings.js"></script>
+</body>
+</html>

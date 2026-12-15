@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+   <link rel="stylesheet" href="../A-CSS/navigation.css">
+  <link rel="stylesheet" href="../A-CSS/admin.css">
+</head>
+<body data-page="settings">
+
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="logo">
+          <h2 class="logo-title">School Equipment<br>Borrowing System<small>Admin Panel</small></h2>
+        </div>
+        <nav class="menu">
+          <a href="admin.html" class="menu-link">Dashboard</a>
+          <a href="equipment-admin.html" class="menu-link">Equipment Management</a>
+          <a href="requests-admin.html" class="menu-link">Borrowing Requests</a>
+          <a href="users-admin.html" class="menu-link">Users</a>
+          <a href="settings-admin.html" class="menu-link">Settings</a>
+          <a href="#" class="menu-link" id="logoutBtn">Logout</a>
+        </nav>
+        <p class="slogan">Borrow. Use. Return.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+
+      <header class="topbar">
+        <button class="toggle-btn" id="toggleBtn" title="Open / close menu">&#9776;</button>
+        <div class="user-box">
+          <span class="avatar" id="userInitial">A</span>
+          <span id="userName">Admin</span>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <div class="welcome">
+          <div>
+            <h1>Settings</h1>
+            <p>Manage your profile, admin accounts, and the borrowing rules.</p>
+          </div>
+        </div>
+
+        <div class="filters jump">
+          <a class="chip" href="#profile">Profile</a>
+          <a class="chip" href="#accounts">Accounts</a>
+          <a class="chip" href="#rulesForm">Borrowing Rules</a>
+          <a class="chip" href="#data">Data</a>
+        </div>
+
+      
+        <div class="box" id="profile">
+          <div class="box-head"><h3>Profile Settings</h3></div>
+
+          <form id="profileForm">
+            <div class="photo-row">
+              <span class="avatar big" id="photoPreview">A</span>
+              <div>
+                <div class="actions">
+                  <label class="btn btn-light btn-sm" for="setPhoto">Upload picture</label>
+                  <button type="button" class="btn btn-light btn-sm" id="removePhoto">Remove</button>
+                </div>
+                <input type="file" id="setPhoto" accept="image/*" hidden>
+                <p class="muted">JPG or PNG, up to 5 MB. It is cropped to a square.</p>
+              </div>
+            </div>
+            <div class="form-grid">
+              <label class="field">Name
+                <input type="text" id="setName" maxlength="60" required>
+              </label>
+              <label class="field">Email
+                <input type="email" id="setEmail" maxlength="80" required>
+              </label>
+            </div>
+            <div class="settings-save">
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </div>
+          </form>
+
+          <h4 class="sub-head">Change Password</h4>
+          <form id="passwordForm">
+            <div class="form-grid">
+              <label class="field">Current password
+                <input type="password" id="pwCurrent" autocomplete="current-password" required>
+              </label>
+              <label class="field">New password
+                <input type="password" id="pwNew" autocomplete="new-password" minlength="6" required>
+                <span class="muted">At least 6 characters.</span>
+              </label>
+              <label class="field">Confirm new password
+                <input type="password" id="pwConfirm" autocomplete="new-password" minlength="6" required>
+              </label>
+            </div>
+            <div class="settings-save">
+              <button type="submit" class="btn btn-primary">Change Password</button>
+            </div>
+          </form>
+        </div>
+
+     
+        <div class="box" id="accounts">
+          <div class="box-head">
+            <h3>Account Management</h3>
+            <button class="btn btn-primary btn-sm" id="addAdminBtn" data-action="adm-add">+ Add Admin</button>
+          </div>
+          <p class="muted" id="accountsNote"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Admin</th><th>Role</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="accountsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+       
+        <form class="box" id="rulesForm" novalidate>
+          <div class="box-head"><h3>Borrowing Rules</h3></div>
+
+          <h4 class="sub-head">Borrowing duration</h4>
+          <div class="form-grid">
+            <label class="field">Default duration (hours)
+              <input type="number" id="setDefHours" min="1" max="720">
+              <span class="muted">Pre-filled return time when you approve a request.</span>
+            </label>
+            <label class="field">Maximum duration (hours)
+              <input type="number" id="setMaxHours" min="1" max="720">
+              <span class="muted">Approvals cannot go past this. Example: 72 hours = 3 days.</span>
+            </label>
+          </div>
+
+          <h4 class="sub-head">Borrowing limits</h4>
+          <div class="form-grid">
+            <label class="field">Max units per request
+              <input type="number" id="setMaxQty" min="1" max="100">
+              <span class="muted">Used by the user pages when sending a request.</span>
+            </label>
+            <label class="field">Max active requests per user
+              <input type="number" id="setMaxActive" min="1" max="50">
+              <span class="muted">Pending and borrowed requests together.</span>
+            </label>
+          </div>
+
+          <h4 class="sub-head">Return deadlines</h4>
+          <div class="form-grid">
+            <label class="field check">
+              <input type="checkbox" id="setCutoffOn"> Items must be returned by a daily cutoff time
+            </label>
+            <label class="field">Daily cutoff time
+              <input type="time" id="setCutoff">
+            </label>
+            <label class="field check">
+              <input type="checkbox" id="setWeekend"> Allow return dates on weekends
+            </label>
+            <label class="field">Grace period (minutes)
+              <input type="number" id="setGrace" min="0" max="1440">
+              <span class="muted">Wait this long after the due time before marking it overdue.</span>
+            </label>
+          </div>
+
+          <h4 class="sub-head">Reminders</h4>
+          <div class="form-grid">
+            <label class="field check">
+              <input type="checkbox" id="setAuto"> Send an automatic reminder before the return time
+            </label>
+            <label class="field">Hours before the return time
+              <input type="number" id="setReminderHrs" min="1" max="72">
+              <span class="muted">Sent once per request while an admin page is open.</span>
+            </label>
+          </div>
+
+          <div class="settings-save">
+            <button type="submit" class="btn btn-primary">Save Borrowing Rules</button>
+          </div>
+        </form>
+
+        
+        <div class="box danger-zone" id="data">
+          <div class="box-head"><h3>Data</h3></div>
+          <p class="muted">Right now in the system:</p>
+          <div id="dataCounts"></div>
+          <div class="setting-row">
+            <div>
+              <strong>Restore sample data</strong>
+              <p class="muted">Replaces equipment, requests, users, and notifications with the starting sample data.</p>
+            </div>
+            <button type="button" class="btn btn-light" id="resetSample">Restore</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Clear all data</strong>
+              <p class="muted">Deletes all equipment, requests, users, and notifications. Admin accounts and settings are kept.</p>
+            </div>
+            <button type="button" class="btn btn-danger" id="clearAll">Clear All</button>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <script src="../Js/data.js"></script>
+  <script src="../Js/navigation.js"></script>
+  <script src="../Js/admin.js"></script>
+</body>
+</html>

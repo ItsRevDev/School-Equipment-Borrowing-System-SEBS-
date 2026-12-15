@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEBS - Browse Equipment</title>
+  <link rel="stylesheet" href="dashboard.css/navigation.css">
+  <link rel="stylesheet" href="dashboard.css/equipment.css">
+</head>
+<body>
+
+  <div class="app">
+
+  
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+
+        <div class="logo">
+          <h2 class="logo-title">School Equipment<br>Borrowing System</h2>
+        </div>
+
+        <nav class="menu">
+          <a href="user.html" class="menu-link">Dashboard</a>
+          <a href="equipment.html" class="menu-link">Browse Equipment</a>
+          <a href="requests.html" class="menu-link">My Requests</a>
+          <a href="profile.html" class="menu-link">Profile</a>
+          <a href="settings.html" class="menu-link">Settings</a>
+          <a href="#" class="menu-link" id="logoutBtn">Logout</a>
+        </nav>
+
+        <p class="slogan">Borrow. Use. Return.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+
+    
+      <header class="topbar">
+        <button class="toggle-btn" id="toggleBtn" title="Open / close menu">☰</button>
+        <div class="user-box">
+          <span class="avatar" id="userInitial">U</span>
+          <span id="userName">User</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="equipment-page">
+
+          <h1>Browse Equipment</h1>
+          <p class="equipment-subtitle">Click an equipment to borrow it.</p>
+
+    
+          <div class="equipment-list" id="equipmentList"></div>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+
+  <div class="modal" id="formModal">
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <h2>Borrow Request Form</h2>
+        <button type="button" class="close-btn" id="closeBtn">×</button>
+      </div>
+
+      <div class="picked">
+        <strong id="pickedName">-</strong>
+        <span id="pickedInfo"></span>
+      </div>
+      <p class="picked-desc" id="pickedDesc"></p>
+
+      <div class="form-message" id="formMessage"></div>
+
+      <form id="borrowForm">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="borrowerName">Full Name</label>
+            <input type="text" id="borrowerName" readonly>
+          </div>
+          <div class="form-group">
+            <label for="schoolId">Student / Teacher ID</label>
+            <input type="text" id="schoolId" readonly>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="userType">User Type</label>
+            <input type="text" id="userType" readonly>
+          </div>
+          <div class="form-group">
+            <label for="contact">Contact Number</label>
+            <input type="tel" id="contact" placeholder="09XXXXXXXXX"
+                   pattern="09[0-9]{9}" maxlength="11" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" min="1" value="1" required>
+          </div>
+          <div class="form-group">
+            <label for="borrowDate">Borrow Date</label>
+            <input type="date" id="borrowDate" required>
+          </div>
+          <div class="form-group">
+            <label for="returnDate">Return Date</label>
+            <input type="date" id="returnDate" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="purpose">Purpose</label>
+          <textarea id="purpose" rows="2" placeholder="Why do you need this equipment?" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <span class="status-badge">Status: Pending</span>
+          <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="dashboard.js/navigation.js"></script>
+  <script src="dashboard.js/equipment.js"></script>
+</body>
+</html>

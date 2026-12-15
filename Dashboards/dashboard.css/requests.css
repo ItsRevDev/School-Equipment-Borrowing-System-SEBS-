@@ -1,0 +1,181 @@
+.req-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.req-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.req-title {
+  margin-bottom: 4px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #14213d;
+}
+
+.req-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+}
+
+/* ===== SUMMARY CARDS ===== */
+.req-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+/* ===== SUMMARY CARDS ===== */
+.stat-box {
+  border-radius: 14px;
+  padding: 20px 22px;
+  border: none;                 /* removes the colored left line */
+  box-shadow: none;
+}
+
+.stat-box.total {
+  background: linear-gradient(135deg, #dbe8ff 0%, #e9f1ff 100%);
+}
+
+.stat-box.approved {
+  background: linear-gradient(135deg, #dcfae4 0%, #ebfcef 100%);
+}
+
+.stat-box.rejected {
+  background: linear-gradient(135deg, #ffe3e3 0%, #fff0f0 100%);
+}
+
+.stat-num {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #14213d;
+  line-height: 1.2;
+}
+
+.stat-label {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* ===== HISTORY CARD & FILTERS ===== */
+.req-card {
+  background: white;
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: 0 1px 3px rgba(20, 33, 61, 0.06), 0 4px 14px rgba(20, 33, 61, 0.05);
+}
+
+.req-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.req-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #14213d;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pill-btn:hover {
+  background: #e2e8f0;
+}
+
+.pill-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+/* ===== TABLE & STATUS BADGES ===== */
+.req-table-wrap {
+  overflow-x: auto;
+}
+
+.req-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.req-table th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.req-table td {
+  padding: 14px;
+  font-size: 0.92rem;
+  color: #1e293b;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.req-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.req-table tr:last-child td {
+  border-bottom: none;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-pill.approved { background: #dcfce7; color: #15803d; }
+.status-pill.rejected { background: #fee2e2; color: #b91c1c; }
+.status-pill.pending  { background: #fef3c7; color: #b45309; }
+
+/* Shown when there are no requests (your JS can add a row with this class) */
+.req-empty {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px 14px;
+}
+
+/* ===== PHONES ===== */
+@media (max-width: 700px) {
+  .req-stats {
+    grid-template-columns: 1fr;
+  }
+}

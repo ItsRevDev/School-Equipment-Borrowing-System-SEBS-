@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEBS - Profile</title>
+  <link rel="stylesheet" href="dashboard.css/navigation.css">
+  <link rel="stylesheet" href="dashboard.css/profile.css">
+</head>
+<body>
+
+  <div class="app">
+
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="logo">
+          <h2 class="logo-title">School Equipment<br>Borrowing System</h2>
+        </div>
+        <nav class="menu">
+          <a href="user.html" class="menu-link">Dashboard</a>
+          <a href="equipment.html" class="menu-link">Browse Equipment</a>
+          <a href="requests.html" class="menu-link">My Requests</a>
+          <a href="profile.html" class="menu-link">Profile</a>
+          <a href="settings.html" class="menu-link">Settings</a>
+          <a href="#" class="menu-link" id="logoutBtn">Logout</a>
+        </nav>
+        <p class="slogan">Borrow. Use. Return.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+
+     
+      <header class="topbar">
+        <button class="toggle-btn" id="toggleBtn" title="Open / close menu">&#9776;</button>
+        <div class="user-box">
+          <span class="avatar" id="userInitial">U</span>
+          <span id="userName">User</span>
+        </div>
+      </header>
+
+     
+      <main class="content">
+        <div class="profile-page">
+
+          <h1>My Profile</h1>
+          <p class="profile-subtitle">Your account information.</p>
+
+          <div class="profile-message" id="profileMessage"></div>
+
+          <section class="profile-header">
+            <div class="profile-avatar" id="profileInitial">U</div>
+            <div class="profile-info">
+              <h2 id="profileName">Loading...</h2>
+              <p id="profileEmail"></p>
+              <span class="profile-role" id="profileRole"></span>
+            </div>
+          </section>
+
+          <section class="profile-stats">
+            <div class="stat-card"><span class="stat-number" id="statActiveBorrows">0</span><span class="stat-label">Active Borrows</span></div>
+            <div class="stat-card"><span class="stat-number" id="statPending">0</span><span class="stat-label">Pending Requests</span></div>
+            <div class="stat-card"><span class="stat-number" id="statReturned">0</span><span class="stat-label">Returned Items</span></div>
+          </section>
+
+          <section class="profile-card">
+            <h3>Account Details</h3>
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="label">Full Name</span>
+                <span class="value" id="detailName">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">School ID</span>
+                <span class="value" id="detailSchoolId">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Institutional Email</span>
+                <span class="value" id="detailEmail">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Role</span>
+                <span class="value" id="detailRole">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Borrowing Status</span>
+                <span class="value" id="detailStatus">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Warnings</span>
+                <span class="value" id="detailWarnings">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Member Since</span>
+                <span class="value" id="detailSince">-</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="dashboard.js/navigation.js"></script>
+  <script src="dashboard.js/profile.js"></script>
+</body>
+</html>

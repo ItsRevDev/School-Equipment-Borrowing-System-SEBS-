@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEBS - My Requests</title>
+  <link rel="stylesheet" href="dashboard.css/navigation.css">
+  <!-- eto po yung pang connect sa css-->
+  <link rel="stylesheet" href="dashboard.css/requests.css">
+</head>
+<body>
+
+  <div class="app">
+
+  
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+
+        <div class="logo">
+          <h2 class="logo-title">School Equipment<br>Borrowing System</h2>
+        </div>
+
+      <nav class="menu">
+      <a href="user.html" class="menu-link">Dashboard</a>
+      <a href="equipment.html" class="menu-link">Browse Equipment</a>
+      <a href="requests.html" class="menu-link">My Requests</a>
+      <a href="profile.html" class="menu-link ">Profile</a>
+      <a href="settings.html" class="menu-link">Settings</a>
+      <a href="#" class="menu-link" id="logoutBtn">Logout</a>
+      </nav>
+
+        <p class="slogan">Borrow. Use. Return.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+
+
+     
+      <header class="topbar">
+        <button class="toggle-btn" id="toggleBtn" title="Open / close menu">&#9776;</button>
+        <div class="user-box">
+          <span class="avatar" id="userInitial">U</span>
+          <span id="userName">User</span>
+        </div>
+      </header>
+
+      
+      <main class="content">
+        <div class="req-page">
+
+         
+          <div class="req-top-row">
+            <div>
+              <h1 class="req-title">My Requests &amp; History</h1>
+              <p class="req-subtitle">View your approved, rejected, and pending equipment requests.</p>
+            </div>
+          </div>
+
+          <div class="req-stats">
+            <div class="stat-box total">
+              <div class="stat-num" id="count-all">0</div>
+              <div class="stat-label">Total Requests</div>
+            </div>
+
+            <div class="stat-box approved">
+              <div class="stat-num" id="count-approved">0</div>
+              <div class="stat-label">Approved</div>
+            </div>
+
+            <div class="stat-box rejected">
+              <div class="stat-num" id="count-rejected">0</div>
+              <div class="stat-label">Rejected</div>
+            </div>
+          </div>
+
+        
+          <div class="req-card">
+            <div class="req-toolbar">
+              <h2 class="req-card-title">Request History</h2>
+
+              <div class="filter-pills">
+                <button type="button" class="pill-btn active" data-status="all">All</button>
+                <button type="button" class="pill-btn" data-status="approved">Approved</button>
+                <button type="button" class="pill-btn" data-status="rejected">Rejected</button>
+                <button type="button" class="pill-btn" data-status="pending">Pending</button>
+              </div>
+            </div>
+
+            <div class="req-table-wrap">
+              <table class="req-table">
+                <thead>
+                  <tr>
+                    <th>Equipment</th>
+                    <th>Purpose</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Remarks</th>
+                  </tr>
+                </thead>
+                <tbody id="req-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="dashboard.js/navigation.js"></script>
+  <script src="dashboard.js/requests.js"></script>
+</body>
+</html>

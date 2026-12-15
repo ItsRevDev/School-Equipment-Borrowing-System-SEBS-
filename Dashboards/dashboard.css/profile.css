@@ -1,0 +1,148 @@
+.profile-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.profile-subtitle {
+  color: gray;
+  margin-bottom: 20px;
+}
+
+/* ===== Header card ===== */
+.profile-header {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 90px;
+  margin-right: 20px;
+}
+
+.profile-info h2 {
+  margin: 0;
+}
+
+.profile-info p {
+  margin: 5px 0;
+  color: gray;
+}
+
+.profile-role {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* ===== Stats ===== */
+.profile-stats {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  background-color: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.stat-number {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.stat-label {
+  color: gray;
+  font-size: 14px;
+}
+
+/* ===== Account Details card ===== */
+.profile-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.profile-card h3 {
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px 24px;
+}
+
+.detail-item .label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: gray;
+}
+
+.detail-item .value {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ===== Message banner ===== */
+.profile-message {
+  display: none;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+}
+
+.profile-message.success {
+  display: block;
+  background-color: #dcfce7;
+  color: green;
+}
+
+.profile-message.error {
+  display: block;
+  background-color: #fee2e2;
+  color: red;
+}
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-avatar {
+    margin: 0 0 12px 0;
+  }
+
+  .profile-stats {
+    flex-direction: column;
+  }
+}

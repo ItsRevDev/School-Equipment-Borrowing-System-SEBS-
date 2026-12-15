@@ -1,0 +1,111 @@
+<!-- Admin: Monitoring / Borrowing Requests (approve, reject, overdue) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borrowing Requests</title>
+  <link rel="stylesheet" href="../A-CSS/navigation.css">
+  <link rel="stylesheet" href="../A-CSS/admin.css">
+</head>
+<body data-page="requests">
+
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="logo">
+          <h2 class="logo-title">School Equipment<br>Borrowing System<small>Admin Panel</small></h2>
+        </div>
+        <nav class="menu">
+          <a href="admin.html" class="menu-link">Dashboard</a>
+          <a href="equipment-admin.html" class="menu-link">Equipment Management</a>
+          <a href="requests-admin.html" class="menu-link">Borrowing Requests</a>
+          <a href="users-admin.html" class="menu-link">Users</a>
+          <a href="settings-admin.html" class="menu-link">Settings</a>
+          <a href="#" class="menu-link" id="logoutBtn">Logout</a>
+        </nav>
+        <p class="slogan">Borrow. Use. Return.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+
+      <header class="topbar">
+        <button class="toggle-btn" id="toggleBtn" title="Open / close menu">&#9776;</button>
+        <div class="user-box">
+          <span class="avatar" id="userInitial">A</span>
+          <span id="userName">Admin</span>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <div class="welcome">
+          <div>
+            <h1>Borrowing Requests</h1>
+            <p>Approve or reject requests and monitor overdue equipment.</p>
+          </div>
+        </div>
+
+        <div class="stats four">
+          <div class="stat orange">
+            <div><h2 id="statPending">0</h2><p>Pending Requests</p></div>
+          </div>
+          <div class="stat blue">
+            <div><h2 id="statBorrowed">0</h2><p>Currently Borrowed</p></div>
+          </div>
+          <div class="stat purple">
+            <div><h2 id="statOverdue">0</h2><p>Overdue Items</p></div>
+          </div>
+          <div class="stat green">
+            <div><h2 id="statReturned">0</h2><p>Returned This Month</p></div>
+          </div>
+        </div>
+
+       
+        <div class="box">
+          <div class="box-head"><h3>All Requests</h3></div>
+          <div class="toolbar">
+            <div class="filters">
+              <button class="chip active" data-filter="All">All</button>
+              <button class="chip" data-filter="Pending">Pending</button>
+              <button class="chip" data-filter="Approved">Approved</button>
+              <button class="chip" data-filter="Overdue">Overdue</button>
+              <button class="chip" data-filter="Returned">Returned</button>
+              <button class="chip" data-filter="Rejected">Rejected</button>
+            </div>
+            <input type="search" id="searchBox" placeholder="Search borrower or equipment...">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Borrower</th><th>Equipment</th><th>Qty</th><th>Purpose</th><th>Requested</th><th>Return By</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="requestsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+    
+        <div class="box">
+          <div class="box-head"><h3>Overdue &amp; Unreturned Equipment</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Borrower</th><th>Equipment</th><th>Borrowed</th><th>Due Date &amp; Time</th><th>Late By</th><th>Action</th></tr>
+              </thead>
+              <tbody id="overdueBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+ <script src="../Js/navigation.js"></script>
+<script src="../Js/admin-db.js"></script>
+</body>
+</html>

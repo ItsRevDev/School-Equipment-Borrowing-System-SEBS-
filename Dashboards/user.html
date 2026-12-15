@@ -1,0 +1,139 @@
+<!-- Homepage ng normal user after logging in. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEBS - User Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css/navigation.css">
+  <link rel="stylesheet" href="dashboard.css/user.css">
+</head>
+<body>
+
+  <div class="app">
+
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+
+        <div class="logo">
+          <h2 class="logo-title">School Equipment<br>Borrowing System</h2>
+        </div>
+
+        <nav class="menu">
+        <a href="user.html" class="menu-link">Dashboard</a>
+        <a href="equipment.html" class="menu-link">Browse Equipment</a>
+        <a href="requests.html" class="menu-link">My Requests</a>
+        <a href="profile.html" class="menu-link">Profile</a>
+        <a href="settings.html" class="menu-link">Settings</a>
+        <a href="#" class="menu-link" id="logoutBtn">Logout</a>
+        </nav>
+
+        <p class="slogan">Borrow. Use. Return.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+
+  
+      <header class="topbar">
+        <button class="toggle-btn" id="toggleBtn" title="Open / close menu">&#9776;</button>
+        <div class="user-box">
+          <span class="avatar" id="userInitial">U</span>
+          <span id="userName">User</span>
+        </div>
+      </header>
+
+     
+      <main class="content">
+
+        <!-- Welcome and live clock -->
+        <div class="welcome">
+          <div>
+            <h1 id="welcomeText">Welcome</h1>
+            <p>Borrow school equipment easily and responsibly.</p>
+          </div>
+          <div class="date-badge">
+            <div id="liveDay"></div>
+            <div class="live-time" id="liveTime"></div>
+          </div>
+        </div>
+
+      
+        <div class="stats">
+          <div class="stat blue">
+            <div><h2 id="statAvailable">0</h2><p>Available Equipment</p></div>
+          </div>
+          <div class="stat green">
+            <div><h2 id="statActive">0</h2><p>My Active Requests</p></div>
+          </div>
+          <div class="stat purple">
+            <div><h2 id="statOverdue">0</h2><p>Overdue Items</p></div>
+          </div>
+        </div>
+
+        <div class="box">
+  <div class="box-head">
+    <h3>Available Equipment</h3>
+    <a href="equipment.html" class="view-all">View All</a>
+  </div>
+
+  <div class="equipment-grid" id="equipmentGrid">
+
+    <div class="equipment-card">
+      <div class="equipment-img">
+      </div>
+      <h4>Projector</h4>
+      <p class="equipment-qty">Available: 5</p>
+      <span class="status available">Available</span>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-img">
+      </div>
+      <h4>HDMI</h4>
+      <p class="equipment-qty">Available: 8</p>
+      <span class="status available">Available</span>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-img">
+      </div>
+      <h4>Speaker</h4>
+      <p class="equipment-qty">Available: 3</p>
+      <span class="status available">Available</span>
+    </div>
+
+  </div>
+</div>
+
+        
+        <div class="bottom-row">
+          <div class="box">
+            <div class="box-head">
+              <h3>My Recent Requests</h3>
+              <a href="requests.html" class="view-all">View All</a>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Equipment</th><th>Purpose</th><th>Status</th><th>Date</th></tr>
+              </thead>
+              <tbody id="recentRequests"></tbody>
+            </table>
+          </div>
+
+          <div class="box reminder">
+            <h3>Reminder</h3>
+            <p>Please return borrowed equipment on or before the due date.</p>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <script src="dashboard.js/navigation.js"></script>
+  <script src="dashboard.js/user.js"></script>
+</body>
+</html>
